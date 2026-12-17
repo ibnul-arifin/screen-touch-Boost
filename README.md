@@ -1,3 +1,5 @@
+##FEATURES IN MODULES
+
 ## 🚀 Touch Boost & Performance (Core Features)
 - **Input Boost** - FIFO priority for `system_server` (`InputReader`/`InputDispatcher`) to improve touch responsiveness
 - **CPU Boost** - increases CPU frequency on *big* CPU policies with settings:
