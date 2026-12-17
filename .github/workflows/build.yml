@@ -14,7 +14,7 @@ jobs:
 
       - name: Cek Sintaks Module
         run: 
-          find screen&touch-Boost -type f -name "*.sh" -exec bash -n {} +
+          find module -type f -name "*.sh" -exec bash -n {} +
 
       - uses: actions/setup-java@v5
         with:
@@ -24,7 +24,7 @@ jobs:
       - name: Build Module
         run: |
           VERSION=${GITHUB_REF_NAME:-dev}
-          cd screen&touch-Boost
+          cd module
           zip -r9 ../screen-touch-Boost-${VERSION}.zip . -x '*.git'
           cd ..
 
