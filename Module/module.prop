@@ -3,4 +3,5 @@ name=TouchBoost Universal
 version=v5.1
 versionCode=10
 author=ibnul
-description=screen & touch boost
+description=screen & touch for smoother experience
+banner=banner.png
