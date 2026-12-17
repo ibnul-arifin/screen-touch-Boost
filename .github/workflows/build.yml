@@ -1,20 +1,23 @@
 name: screen&touch-Boost
-        
+
 on:
   push:
     branches: [ "main", "master" ]
+  release:
+    types: [ published ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Ambil code Repository
         uses: actions/checkout@v6
 
       - name: Cek Sintaks Module
-        run: 
-          find module -type f -name "*.sh" -exec bash -n {} +
+        run: find Module -type f -name "*.sh" -exec bash -n {} +
 
       - uses: actions/setup-java@v5
         with:
@@ -24,19 +27,18 @@ jobs:
       - name: Build Module
         run: |
           VERSION=${GITHUB_REF_NAME:-dev}
-          cd module
-          zip -r9 ../screen-touch-Boost-${VERSION}.zip . -x '*.git'
+          cd Module
+          zip -r9 ../screen-touch-Boost-${VERSION}.zip . -x '*.git*'
           cd ..
 
       - uses: actions/upload-artifact@v6
         with:
-          name: screen&touch-Boost
-          path: screen&touch-Boost-*.zip
+          name: screen-touch-Boost
+          path: screen-touch-Boost-*.zip
           if-no-files-found: error
 
       - name: Upload ke halaman Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: screen&touch-Boost-*.zip
-
+          files: screen-touch-Boost-*.zip
