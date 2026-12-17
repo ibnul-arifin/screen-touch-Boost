@@ -1,3 +1,4 @@
+![Uploading photo_6120670323901403790_w.jpg…]()
 
 ## 🚀 Touch Boost & Performance (Core Features)
 - **Input Boost** - FIFO priority for `system_server` (`InputReader`/`InputDispatcher`) to improve touch responsiveness
